@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://nailtrendlab.pages.dev/sitemap.xml
