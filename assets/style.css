@@ -304,3 +304,10 @@ picture img{width:100%;display:block}
 img{max-width:100%}
 @media(max-width:900px){.signature{grid-template-columns:minmax(0,1fr);padding-inline:clamp(22px,6vw,40px)}.top-story-copy{margin:-42px 18px 0}}
 @media(max-width:600px){.signature{padding-inline:20px}.signature-item{grid-template-columns:44px minmax(0,1fr);gap:14px}.signature-number{font-size:34px}.signature-item h3{font-size:26px}.home-hero-card{left:8px}}
+
+/* Fix 2026-12-27: article typography like source magazine, normal weight soft black */
+.entry-content{font-size:18px;line-height:1.7;font-weight:400;color:#222}
+.entry-content p,.entry-content li,article.post-content p,article.post-content li{font-weight:400;color:#222;line-height:1.7;letter-spacing:0}
+.entry-content strong,.entry-content b,article.post-content strong{font-weight:600;color:#111}
+article.post-content h1,article.post-content h2,article.post-content h3{font-family:var(--serif);font-weight:600;color:#111}
+@media(max-width:600px){.entry-content{font-size:17px;line-height:1.65}}
