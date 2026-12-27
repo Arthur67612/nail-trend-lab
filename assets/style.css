@@ -288,3 +288,19 @@ article.post-content h1 a:hover,article.post-content h1 a:focus-visible{color:va
 picture{display:block}
 picture img{width:100%;display:block}
 @media(prefers-reduced-motion:reduce){.card h3 a,.top-story-copy h3 a,.story-card h3 a,.signature-item h3 a,.rubric-card h3,.rubric-story h2 a{transition:none}}
+
+/* Fix 2026-12-27: Glow Notes overflow, titles cut right / text cut left */
+.home-main{width:100%;max-width:1180px;overflow-x:clip}
+.signature{width:auto;max-width:100%;margin-inline:0;padding-inline:clamp(24px,5vw,64px);grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(32px,5vw,72px);overflow:hidden}
+.signature-intro,.signature-list,.signature-item>div{min-width:0;max-width:100%}
+.signature h2,.signature-item h3,.signature-intro p,.signature-item p{max-width:100%;overflow-wrap:break-word;hyphens:auto}
+.signature-item{grid-template-columns:64px minmax(0,1fr);gap:20px}
+.home-hero,.top-story-card,.asym-grid,.rubric-mosaic,.editor-note{max-width:100%}
+.home-hero-copy,.home-hero-media,.top-story-copy,.story-card,.rubric-card{min-width:0}
+.home-hero h1,.top-story-copy h3,.story-card h3,.rubric-card h3,.home-section-head h2,.editor-note h2{overflow-wrap:break-word}
+.home-hero-card{left:clamp(-24px,-4vw,14px)}
+.home-hero-stamp{right:8px}
+.top-story-copy{margin-left:clamp(-48px,-4vw,0px)}
+img{max-width:100%}
+@media(max-width:900px){.signature{grid-template-columns:minmax(0,1fr);padding-inline:clamp(22px,6vw,40px)}.top-story-copy{margin:-42px 18px 0}}
+@media(max-width:600px){.signature{padding-inline:20px}.signature-item{grid-template-columns:44px minmax(0,1fr);gap:14px}.signature-number{font-size:34px}.signature-item h3{font-size:26px}.home-hero-card{left:8px}}
