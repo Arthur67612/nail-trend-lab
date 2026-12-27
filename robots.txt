@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://glowtrendlab.pages.dev/sitemap.xml
+Sitemap: https://glowtrendlab.com/sitemap.xml
