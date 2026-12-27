@@ -269,3 +269,22 @@ body.rubric-page{background:#fffdf9}
  .rubric-signature .text-link{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){.rubric-story:hover .media-zoom img{transform:none}}
+
+/* Fix 2026-12-27: visible GIFs, true-black article text, red title hover/focus */
+:root{--ink:#000;--muted:#222;--title-hover:#d40000}
+body{color:#000}
+.entry-content,.entry-content p,.entry-content li,article.post-content p,article.post-content li{color:#000}
+.card p,.story-card p,.top-story-copy p,.rubric-card p,.rubric-story p,.editor-note p,.newsletter-note p,.rubric-intro,.rubric-signature p,footer.site p{color:#111}
+.home-hero-dek,.rubric-dek{color:#000}
+.card h3 a,.top-story-copy h3 a,.story-card h3 a,.signature-item h3 a,.rubric-card h3,.rubric-story h2 a,.most-saved-grid .story-card h3 a{transition:color .18s ease}
+.card h3 a:hover,.card h3 a:focus-visible,
+.top-story-copy h3 a:hover,.top-story-copy h3 a:focus-visible,
+.story-card h3 a:hover,.story-card h3 a:focus-visible,
+.signature-item h3 a:hover,.signature-item h3 a:focus-visible,
+.rubric-story h2 a:hover,.rubric-story h2 a:focus-visible,
+.rubric-card a:hover h3,.rubric-card a:focus-visible h3,
+article.post-content h1 a:hover,article.post-content h1 a:focus-visible{color:var(--title-hover)}
+.card h3 a:focus-visible,.top-story-copy h3 a:focus-visible,.story-card h3 a:focus-visible,.signature-item h3 a:focus-visible,.rubric-story h2 a:focus-visible,.rubric-card a:focus-visible{outline:2px solid var(--title-hover);outline-offset:3px}
+picture{display:block}
+picture img{width:100%;display:block}
+@media(prefers-reduced-motion:reduce){.card h3 a,.top-story-copy h3 a,.story-card h3 a,.signature-item h3 a,.rubric-card h3,.rubric-story h2 a{transition:none}}
