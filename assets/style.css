@@ -313,3 +313,6 @@ article.post-content h1,article.post-content h2,article.post-content h3{font-fam
 @media(max-width:600px){.entry-content{font-size:17px;line-height:1.65}}
 .entry-content,.entry-content p,.entry-content li,article.post-content p,article.post-content li{font-weight:300;color:#333}
 .entry-content strong,.entry-content b,article.post-content strong{font-weight:500;color:#222}
+.entry-content img,article.post-content .entry-content img{max-width:min(520px,100%);width:auto;height:auto;margin:22px auto}
+.entry-content figure{text-align:center}
+.entry-content figcaption{font-size:13px;color:#555;margin-top:-8px}
