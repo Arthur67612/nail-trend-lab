@@ -8,9 +8,18 @@ a{color:inherit}
 header.site{background:var(--paper);color:var(--ink);padding:26px 5% 0;text-align:center;border-bottom:3px double var(--ink);position:static}
 .logo{font-family:var(--serif);font-size:42px;font-weight:700;letter-spacing:-.02em;color:var(--ink);text-decoration:none;line-height:1}
 .logo span{font-style:italic;font-weight:500}
-nav.menu{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 26px;padding:16px 0 14px}
-nav.menu a{color:var(--ink);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding-bottom:3px;border-bottom:2px solid transparent}
-nav.menu a:hover{border-bottom-color:var(--accent)}
+nav.menu{display:flex;justify-content:center;align-items:flex-start;flex-wrap:wrap;gap:6px 30px;padding:16px 0 14px}
+nav.menu>a,nav.menu summary{color:var(--ink);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding-bottom:3px;border-bottom:2px solid transparent;cursor:pointer}
+nav.menu>a:hover,nav.menu summary:hover{border-bottom-color:var(--accent)}
+nav.menu details.submenu{position:relative}
+nav.menu summary{list-style:none}
+nav.menu summary::-webkit-details-marker{display:none}
+nav.menu summary::after{content:" \25BE";font-size:10px}
+nav.menu details[open] summary{border-bottom-color:var(--accent)}
+nav.menu .submenu-panel{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);z-index:50;min-width:230px;max-width:90vw;background:var(--paper);border:1px solid var(--line);box-shadow:0 14px 34px rgba(0,0,0,.12);padding:10px 0;text-align:left}
+nav.menu .submenu-panel a{display:block;color:var(--ink);text-decoration:none;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:9px 20px;white-space:nowrap}
+nav.menu .submenu-panel a:hover,nav.menu .submenu-panel a:focus-visible{background:#faf7f3;color:var(--accent)}
+nav.menu a:focus-visible,nav.menu summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 main.container{max-width:1180px;margin:0 auto;padding:28px 5% 10px}
 .hero{text-align:center;padding:54px 0 42px;border-bottom:1px solid var(--line)}
 .hero .kicker,.kicker{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin:0}
@@ -63,8 +72,9 @@ footer.site a:hover{text-decoration:underline}
 .copyright{max-width:1180px;margin:34px auto 0;padding-top:18px;border-top:1px solid var(--line);font-size:13px}
 @media(max-width:800px){
  .logo{font-size:32px}
- nav.menu{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
- nav.menu a{white-space:nowrap}
+ nav.menu{justify-content:center;flex-wrap:wrap;gap:8px 20px;padding-bottom:12px}
+ nav.menu>a,nav.menu summary{white-space:nowrap}
+ nav.menu .submenu-panel{min-width:210px}
  .hero{padding:36px 0 30px}.hero h1{font-size:42px}.hero p{font-size:18px}
  .cards.lead .card{grid-template-columns:1fr;gap:6px}.cards.lead .card h3{font-size:32px}
  article.post-content h1{font-size:36px}
