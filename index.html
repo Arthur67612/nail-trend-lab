@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="/assets/style.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Glow Trend Lab","url":"https://glowtrendlab.pages.dev/","description":"Makeup, skincare, hair, nails, fashion, wellness and culture for women, explained step by step.","publisher":{"@type":"Organization","name":"Glow Trend Lab"},"author":{"@type":"Person","name":"Maya Laurent","jobTitle":"Beauty Editor"}}</script>
 <!-- Grow by Mediavine script goes here after acceptance -->
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
 <body class="home">
 <div class="topbar"><span>Beauty, fashion, wellness and culture, every day</span><span><a href="/about.html">About</a> · <a href="/contact.html">Contact</a></span></div>
@@ -78,7 +79,7 @@
     </article>
   </section>
 
-  <section class="home-section signature reveal" aria-labelledby="signature-title">
+  <section class="home-section signature reveal" id="signature" aria-labelledby="signature-title">
     <div class="signature-intro">
       <p class="kicker">The signature series</p>
       <h2 id="signature-title">Glow Notes, <em>by Maya</em></h2>
@@ -165,7 +166,52 @@
     </div>
   </section>
 
-  <section class="editor-note reveal" aria-labelledby="editor-note-title">
+  <section class="home-section most-saved" aria-labelledby="most-saved-title">
+    <div class="home-section-head home-section-head-row">
+      <div><p class="kicker">Reader favorites</p><h2 id="most-saved-title">Most saved this week</h2></div>
+      <p class="home-section-note">The guides to save first, then try at home.</p>
+    </div>
+    <div class="most-saved-grid">
+      <article class="story-card reveal">
+        <a class="media-zoom" href="/articles/valentines-jelly-nail-ideas.html"><img src="/assets/home/top-valentine.jpg" width="1400" height="900" alt="Red and white Valentine's Day manicure" loading="lazy" decoding="async"></a>
+        <p class="badge">Nail Studio</p>
+        <h3><a href="/articles/valentines-jelly-nail-ideas.html">21 Valentine's Day Jelly Nail Ideas</a></h3>
+        <p>Cherry jelly, pink hearts and plaid for short and long nails.</p>
+        <p class="byline">By Maya Laurent</p>
+      </article>
+      <article class="story-card reveal">
+        <a class="media-zoom" href="/articles/jelly-plaid-nail-ideas.html"><img src="/assets/home/nails.jpg" width="800" height="1000" alt="Jelly plaid nail art" loading="lazy" decoding="async"></a>
+        <p class="badge">Trend Notes</p>
+        <h3><a href="/articles/jelly-plaid-nail-ideas.html">25 Jelly Plaid Nail Ideas</a></h3>
+        <p>The breakout plaid trend, in colors for every season.</p>
+        <p class="byline">By Maya Laurent</p>
+      </article>
+      <article class="story-card reveal">
+        <a class="media-zoom" href="/articles/12-press-on-nail-kits-salon-set.html"><img src="/assets/home/press-on.jpg" width="1100" height="760" alt="French almond press-on nails and at-home salon nail kits" loading="lazy" decoding="async"></a>
+        <p class="badge">Nail Studio</p>
+        <h3><a href="/articles/12-press-on-nail-kits-salon-set.html">12 Press-On Kits That Look Professional</a></h3>
+        <p>Salon-looking sets and tools for an at-home manicure.</p>
+        <p class="byline">By Maya Laurent</p>
+      </article>
+      <article class="story-card reveal">
+        <a class="media-zoom" href="/makeup-edit.html"><img src="/assets/home/makeup.jpg" width="900" height="700" alt="Polished eyeliner makeup look" loading="lazy" decoding="async"></a>
+        <p class="badge">The Makeup Edit</p>
+        <h3><a href="/makeup-edit.html">Everyday Makeup Looks to Save</a></h3>
+        <p>Soft glam, fresh skin and 10-minute routines coming to the rubrique.</p>
+        <p class="byline">By Maya Laurent</p>
+      </article>
+    </div>
+    <aside class="newsletter-note reveal" aria-labelledby="newsletter-title">
+      <div>
+        <p class="kicker">The Sunday Glow List</p>
+        <h3 id="newsletter-title">One beautiful idea, every Sunday.</h3>
+        <p>Our newsletter is opening soon. Until sign-ups are live, save your favorite guides here and check back for the first edition — no form, no spam, nothing to submit yet.</p>
+      </div>
+      <a class="btn" href="/contact.html">Say hello</a>
+    </aside>
+  </section>
+
+  <section class="editor-note" aria-labelledby="editor-note-title">
     <img src="/assets/home/maya.jpg" width="700" height="700" alt="Maya Laurent, Beauty Editor" loading="lazy" decoding="async">
     <div>
       <p class="kicker">A note from the editor</p>
@@ -188,15 +234,20 @@
 <script>
 (function(){
   var items=document.querySelectorAll('.reveal:not(.is-visible)');
-  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    items.forEach(function(el){el.classList.add('is-visible')});return;
-  }
+  function showAll(){items.forEach(function(el){el.classList.add('is-visible')})}
+  if(!('IntersectionObserver' in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){showAll();return;}
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(entry){
       if(entry.isIntersecting){entry.target.classList.add('is-visible');io.unobserve(entry.target)}
     });
-  },{threshold:.12,rootMargin:'0px 0px -40px'});
+  },{threshold:0.01,rootMargin:'0px 0px 160px 0px'});
   items.forEach(function(el){io.observe(el)});
+  setTimeout(function(){
+    items.forEach(function(el){
+      var r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight+160){el.classList.add('is-visible');io.unobserve(el)}
+    });
+  },1200);
 })();
 </script>
 </body>
