@@ -316,3 +316,4 @@ article.post-content h1,article.post-content h2,article.post-content h3{font-fam
 .entry-content img,article.post-content .entry-content img{max-width:min(520px,100%);width:auto;height:auto;margin:22px auto}
 .entry-content figure{text-align:center}
 .entry-content figcaption{font-size:13px;color:#555;margin-top:-8px}
+.gtl-article .entry-content img{max-width:min(520px,100%)!important;width:auto!important;margin:22px auto!important}
